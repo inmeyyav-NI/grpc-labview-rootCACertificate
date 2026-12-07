@@ -205,12 +205,24 @@ namespace grpc_labview
 
             if (clientCertificatePath.length() > 1)
             {
-                clientcert = read_keycert(clientCertificatePath);
+               try
+               {
+                  clientcert = read_keycert(clientCertificatePath);
+               }
+               catch (const std::exception& e)
+               {
+                  std::cerr << "Error reading client certificate: " << e.what() << std::endl;
+               }
             }
 
             grpc::SslServerCredentialsOptions ssl_opts;
             ssl_opts.pem_root_certs = clientcert;
             ssl_opts.pem_key_cert_pairs.push_back(pkcp);
+
+            if (!clientCertificatePath.empty())
+            {
+               ssl_opts.client_certificate_request = GRPC_SSL_REQUEST_AND_REQUIRE_CLIENT_CERTIFICATE_AND_VERIFY;
+            }
 
             creds = grpc::SslServerCredentials(ssl_opts);
         }
