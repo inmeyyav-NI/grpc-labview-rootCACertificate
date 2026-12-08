@@ -158,14 +158,6 @@ LIBRARY_EXPORT int32_t LVCreateServer(grpc_labview::gRPCid** id)
 
 //---------------------------------------------------------------------
 //---------------------------------------------------------------------
-LIBRARY_EXPORT int32_t LVStartServer(char* address, char* serverCertificatePath, char* serverKeyPath, grpc_labview::gRPCid** id)
-{
-   auto clientCertificatePath = std::string();
-   return LVStartServerWithClientCertificate(address, serverCertificatePath, serverKeyPath, clientCertificatePath, id);
-}
-
-//---------------------------------------------------------------------
-//---------------------------------------------------------------------
 LIBRARY_EXPORT int32_t LVStartServerWithClientCertificate(char* address, char* serverCertificatePath, char* serverKeyPath, char* clientCertificatePath, grpc_labview::gRPCid** id)
 {
    try {
@@ -175,9 +167,18 @@ LIBRARY_EXPORT int32_t LVStartServerWithClientCertificate(char* address, char* s
          return -1;
       }
       return server->Run(address, serverCertificatePath, serverKeyPath, clientCertificatePath);
-   } catch (const std::exception&) {
+   }
+   catch (const std::exception&) {
       return grpc_labview::TranslateException();
    }
+}
+
+//---------------------------------------------------------------------
+//---------------------------------------------------------------------
+LIBRARY_EXPORT int32_t LVStartServer(char* address, char* serverCertificatePath, char* serverKeyPath, grpc_labview::gRPCid** id)
+{
+   auto clientCertificatePath = "";
+   return LVStartServerWithClientCertificate(address, serverCertificatePath, serverKeyPath, clientCertificatePath, id);
 }
 
 //---------------------------------------------------------------------
