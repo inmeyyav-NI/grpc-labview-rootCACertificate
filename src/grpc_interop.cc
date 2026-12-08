@@ -177,7 +177,7 @@ LIBRARY_EXPORT int32_t LVStartServerWithClientCertificate(char* address, char* s
 //---------------------------------------------------------------------
 LIBRARY_EXPORT int32_t LVStartServer(char* address, char* serverCertificatePath, char* serverKeyPath, grpc_labview::gRPCid** id)
 {
-   auto clientCertificatePath = "";
+   char clientCertificatePath[] = "";
    return LVStartServerWithClientCertificate(address, serverCertificatePath, serverKeyPath, clientCertificatePath, id);
 }
 
